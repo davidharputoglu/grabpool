@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Grabpool
+Comment=Téléchargeur libre : vidéos, musiques, galeries et fichiers
+Exec=grabpool web
+Icon=grabpool
+Terminal=true
+Categories=Network;FileTransfer;Utility;
+Keywords=download;video;music;gallery;
+StartupNotify=false

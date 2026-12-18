@@ -1,0 +1,21 @@
+# Pile Docker Compose de Grabpool.
+# Démarrage : docker compose up -d --build
+# Interface : http://127.0.0.1:8765/
+services:
+  grabpool:
+    build:
+      context: .
+      dockerfile: packaging/docker/Dockerfile
+    image: grabpool:0.1
+    container_name: grabpool
+    restart: unless-stopped
+    ports:
+      # Écoute locale uniquement. Pour un accès depuis le réseau local : "8765:8765".
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - grabpool-data:/data
+    environment:
+      - GRABPOOL_DATA_DIR=/data
+
+volumes:
+  grabpool-data:

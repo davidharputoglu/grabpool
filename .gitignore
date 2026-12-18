@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.cloud-attachments/
+.freebuff/
+*.db
+*.db-wal
+*.db-shm
+.pytest-tmp/
+packaging/linux/.tools/

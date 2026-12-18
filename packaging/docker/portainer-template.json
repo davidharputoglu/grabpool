@@ -1,0 +1,24 @@
+{
+  "version": "2",
+  "templates": [
+    {
+      "type": 3,
+      "title": "Grabpool",
+      "description": "Téléchargeur libre : vidéos, musiques, galeries et fichiers directs. Interface web locale sur le port 8765.",
+      "categories": ["network", "tools"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/davidharputoglu/grabpool/main/assets/logo/logo.png",
+      "repository": {
+        "url": "https://github.com/davidharputoglu/grabpool",
+        "stackfile": "docker-compose.yml"
+      },
+      "env": [
+        {
+          "name": "GRABPOOL_DATA_DIR",
+          "label": "Dossier de données dans le conteneur",
+          "default": "/data"
+        }
+      ]
+    }
+  ]
+}

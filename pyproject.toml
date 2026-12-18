@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grabpool"
+version = "0.1"
+description = "Téléchargeur libre, simple et multiplateforme : vidéos, musiques, galeries d'images et fichiers directs."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "David HARPUTOGLU (aidé par IA)", email = "kasparof57@gmail.com" },
+]
+dependencies = [
+    "yt-dlp>=2025.1.1",
+    "gallery-dl>=1.29",
+]
+
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "imageio-ffmpeg>=0.5",
+]
+build = [
+    "pyinstaller>=6.10",
+    "pillow>=10",
+]
+
+[project.scripts]
+grabpool = "app.main:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

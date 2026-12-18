@@ -1,0 +1,31 @@
+# Pile Docker Compose de Grabpool avec un nom de domaine local (exemple : popo.com).
+#
+# 1. Ajoutez le nom au fichier hosts de la machine :
+#    - Windows (administrateur) :
+#        powershell -ExecutionPolicy Bypass -File packaging\docker\hosts-ajouter.ps1 -Domaine popo.com
+#    - Linux / macOS :
+#        sudo sh packaging/docker/hosts-ajouter.sh popo.com
+# 2. Remplacez « popo.com » ci-dessous par le nom choisi (ou gardez-le).
+# 3. Démarrez : docker compose -f packaging/docker/docker-compose-domaine.yml up -d --build
+# 4. Ouvrez http://popo.com/ dans le navigateur.
+#
+# Le port 80 de la machine est publié sur 127.0.0.1 uniquement. Si un autre service
+# utilise déjà le port 80, changez « 127.0.0.1:80:8765 » en « 127.0.0.1:8080:8765 »
+# et ouvrez http://popo.com:8080/.
+services:
+  grabpool:
+    build:
+      context: ../..
+      dockerfile: packaging/docker/Dockerfile
+    image: grabpool:0.1
+    container_name: grabpool
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:80:8765"
+    volumes:
+      - grabpool-data:/data
+    environment:
+      - GRABPOOL_DATA_DIR=/data
+
+volumes:
+  grabpool-data:

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="fr" data-theme="turquoise">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Grabpool — Tableau de bord</title>
+  <link rel="icon" type="image/png" href="/static/logo.png">
+  <script src="/static/theme-init.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/static/logo.png" alt="Logo Grabpool" class="brand-logo" width="44" height="44">
+        <div class="brand-text">
+          <span class="brand-name">Grabpool</span>
+          <span class="brand-version">version 0.1</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav-item is-active" type="button" data-view="queue">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>File d'attente</span>
+          <span class="nav-badge" id="badge-active">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 9M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Historique</span>
+          <span class="nav-badge nav-badge-muted" id="badge-history">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7h.03A1.7 1.7 0 0 0 10 3.14V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.03a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Réglages</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-card">
+          <div class="engine-head">
+            <span class="status-dot" id="engine-dot"></span>
+            <span class="engine-label" id="engine-label">Moteur</span>
+          </div>
+          <p class="engine-desc" id="engine-desc">Connexion…</p>
+          <label class="switch-row">
+            <span>Traitement automatique</span>
+            <span class="switch">
+              <input type="checkbox" id="auto-toggle" checked aria-label="Traitement automatique">
+              <span class="switch-track"></span>
+            </span>
+          </label>
+        </div>
+        <p class="credit">David HARPUTOGLU<br><span>aidé par IA</span></p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="eyebrow" id="view-eyebrow">Tableau de bord</p>
+          <h1 id="view-title">File d'attente</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Rechercher un lien…" aria-label="Rechercher un lien" autocomplete="off">
+          </label>
+          <label class="theme-quick" title="Changer de thème">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-4-4-7.4-9-7.4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="8" r="1.2" fill="currentColor"/></svg>
+            <select id="theme-quick" aria-label="Thème de l'interface"></select>
+          </label>
+          <button class="btn btn-primary" id="focus-add" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Ajouter un lien</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="banner" class="banner" role="status" hidden></div>
+
+      <!-- Vue : file d'attente -->
+      <section class="view" id="view-queue">
+        <form class="card add-card" id="add-form" novalidate>
+          <div class="card-head">
+            <div>
+              <h2>Nouveaux téléchargements</h2>
+              <p class="muted">Collez un ou plusieurs liens, un par ligne. Le type est détecté automatiquement.</p>
+            </div>
+            <span class="chip chip-accent">Vidéo · Musique · Images · Fichiers</span>
+          </div>
+          <label class="sr-only" for="urls">Liens à télécharger</label>
+          <textarea id="urls" rows="3" placeholder="https://…" spellcheck="false" autocomplete="off"></textarea>
+
+          <div class="options-grid">
+            <label class="field">
+              <span>Type</span>
+              <select id="kind">
+                <option value="auto">Détection automatique</option>
+                <option value="video">Vidéo</option>
+                <option value="music">Musique (audio seul)</option>
+                <option value="images">Galerie d'images</option>
+                <option value="file">Fichier direct</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Qualité vidéo</span>
+              <select id="quality">
+                <option value="best">Meilleure disponible</option>
+                <option value="1080p">1080p maximum</option>
+                <option value="720p">720p maximum</option>
+                <option value="audio">Audio seul</option>
+              </select>
+            </label>
+            <label class="field" id="field-audio">
+              <span>Format audio</span>
+              <select id="audio-format">
+                <option value="mp3">MP3</option>
+                <option value="m4a">M4A</option>
+                <option value="opus">OPUS</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Dossier de destination (facultatif)</span>
+              <input id="dest-dir" type="text" placeholder="Dossier par défaut" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+
+          <div class="add-footer">
+            <div class="toggles">
+              <label class="check"><input type="checkbox" id="group"><span>Tout le groupe (playlist, chaîne)</span></label>
+              <label class="check"><input type="checkbox" id="cbz" checked><span>Archive .cbz pour les images</span></label>
+            </div>
+            <button class="btn btn-primary btn-lg" type="submit" id="add-submit">Ajouter à la file</button>
+          </div>
+          <div id="add-feedback" class="feedback" role="status" hidden></div>
+        </form>
+
+        <div class="stats" id="stats" aria-label="Statistiques"></div>
+
+        <div class="content-grid">
+          <section class="card queue-card">
+            <div class="card-head">
+              <div>
+                <h2>Travaux actifs</h2>
+                <p class="muted" id="queue-subtitle">Aucun travail en cours.</p>
+              </div>
+              <div class="bulk-actions">
+                <button class="btn btn-ghost btn-sm" type="button" data-bulk="pause" title="Mettre en pause tous les travaux">Tout mettre en pause</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-bulk="resume" title="Reprendre tous les travaux en pause">Tout reprendre</button>
+              </div>
+            </div>
+            <div id="queue-list" class="job-list" aria-live="polite"></div>
+          </section>
+
+          <aside class="card activity-card">
+            <div class="card-head">
+              <div>
+                <h2>Activité</h2>
+                <p class="muted">Derniers événements du moteur.</p>
+              </div>
+            </div>
+            <ul id="activity-list" class="activity-list"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Vue : historique -->
+      <section class="view" id="view-history" hidden>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Historique</h2>
+              <p class="muted">Travaux terminés, annulés ou en erreur. Les fichiers terminés restent sur votre disque.</p>
+            </div>
+          </div>
+          <div id="history-list" class="job-list"></div>
+        </div>
+      </section>
+
+      <!-- Vue : réglages -->
+      <section class="view" id="view-settings" hidden>
+        <div class="settings-grid">
+          <div class="settings-column">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Apparence</h2>
+                  <p class="muted">Choisissez le thème de l'interface. Le choix est enregistré dans ce navigateur.</p>
+                </div>
+              </div>
+              <div class="theme-grid" id="theme-grid" role="radiogroup" aria-label="Thème de l'interface"></div>
+              <div class="setting-row">
+                <div>
+                  <strong>Réduire les animations</strong>
+                  <p class="muted">Limite les transitions et les effets de mouvement.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="reduce-motion" aria-label="Réduire les animations">
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Langue de l'interface</strong>
+                  <p class="muted">Choisissez la langue de l'application. Le choix est enregistré dans ce navigateur et dans config.json.</p>
+                </div>
+                <label class="select-inline">
+                  <select id="language-select" aria-label="Langue de l'interface"></select>
+                </label>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Téléchargements</h2>
+                  <p class="muted">Ces réglages sont enregistrés dans le fichier config.json du dossier de données.</p>
+                </div>
+              </div>
+              <form id="config-form" class="settings-form" novalidate>
+                <label class="field">
+                  <span>Dossier de téléchargement par défaut</span>
+                  <input id="config-dir" type="text" required autocomplete="off" spellcheck="false">
+                </label>
+                <label class="field field-narrow">
+                  <span>Téléchargements en parallèle</span>
+                  <input id="config-parallel" type="number" min="1" max="32" step="1" required>
+                  <small>Entre 1 et 32. Par défaut : 2.</small>
+                </label>
+                <div id="config-feedback" class="feedback" role="status" hidden></div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Enregistrer les réglages</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Moteur et confidentialité</h2>
+                  <p class="muted">Le traitement se fait sur votre ordinateur.</p>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Traitement automatique de la file</strong>
+                  <p class="muted">Démarre les liens en attente dès qu'ils sont ajoutés.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="auto-toggle-settings" aria-label="Traitement automatique de la file">
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Dossier de données</strong>
+                  <p class="muted mono" id="data-dir">—</p>
+                </div>
+              </div>
+              <p class="privacy-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.7 7 9 4-1.3 7-4.6 7-9V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Aucun compte, aucune publicité, aucune télémétrie. Grabpool n'envoie vos liens et vos réglages à aucun serveur : l'interface web écoute uniquement sur votre ordinateur (127.0.0.1).
+              </p>
+            </section>
+          </div>
+
+          <div class="settings-column">
+            <section class="card about-card">
+              <img src="/static/logo.png" alt="Logo Grabpool" class="about-logo" width="72" height="72">
+              <h2>Grabpool 0.1</h2>
+              <p class="muted">Téléchargeur libre, simple et multiplateforme : vidéos, musiques, galeries d'images et fichiers directs.</p>
+              <dl class="about-list">
+                <div><dt>Créateur</dt><dd>David HARPUTOGLU (aidé par IA)</dd></div>
+                <div><dt>Contact</dt><dd>kasparof57@gmail.com</dd></div>
+                <div><dt>Version</dt><dd id="about-version">0.1</dd></div>
+                <div><dt>Licence</dt><dd>MIT — logiciel libre et gratuit</dd></div>
+              </dl>
+            </section>
+
+            <section class="card license-card">
+              <div class="card-head">
+                <div>
+                  <h2>Licence</h2>
+                  <p class="muted">Grabpool est distribué sous licence MIT.</p>
+                </div>
+              </div>
+              <p>
+                Vous pouvez utiliser, copier, modifier et redistribuer Grabpool, y compris à des fins
+                commerciales, à condition de conserver la notice de copyright et le texte de la licence.
+                Le logiciel est fourni « en l'état », sans garantie d'aucune sorte.
+              </p>
+              <p class="muted small">
+                Les outils tiers utilisés par Grabpool (yt-dlp, gallery-dl, aria2c, ffmpeg) sont installés
+                séparément et restent soumis à leurs propres licences.
+              </p>
+              <details class="license-details">
+                <summary>Lire la licence MIT complète</summary>
+                <pre>MIT License
+
+Copyright (c) 2026 David HARPUTOGLU
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+              </details>
+            </section>
+
+            <section class="card disclaimer-card">
+              <div class="card-head">
+                <div>
+                  <h2>Avertissement</h2>
+                  <p class="muted">À lire avant d'utiliser Grabpool.</p>
+                </div>
+              </div>
+              <div class="disclaimer-body">
+                <p>
+                  Grabpool est un outil technique de téléchargement. Il n'héberge, ne stocke et ne
+                  distribue aucun contenu : il récupère uniquement les fichiers accessibles aux liens
+                  que vous fournissez, à votre demande.
+                </p>
+                <p>
+                  Utilisez Grabpool seulement pour des contenus que vous êtes autorisé à télécharger :
+                  contenus du domaine public, sous licence libre, ou pour lesquels vous disposez de
+                  l'accord du titulaire des droits. Télécharger une œuvre protégée sans autorisation
+                  peut enfreindre le droit d'auteur et les conditions d'utilisation des sites concernés.
+                </p>
+                <p>
+                  Grabpool ne contourne aucun dispositif de protection (DRM) et ne prend pas en charge
+                  les torrents et liens magnet dans la version 0.1. Vous restez seul responsable de
+                  l'usage que vous faites du logiciel et des contenus téléchargés.
+                </p>
+                <p>
+                  Le logiciel est fourni « en l'état », sans garantie expresse ou implicite. L'auteur ne
+                  peut être tenu responsable des dommages directs ou indirects liés à son utilisation.
+                  En utilisant Grabpool, vous acceptez l'ensemble de ces conditions.
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="/static/i18n.js"></script>
+  <script src="/static/i18n-main.js"></script>
+  <script src="/static/i18n-main2.js"></script>
+  <script src="/static/i18n-turkic.js"></script>
+  <script src="/static/i18n-turkic2.js"></script>
+  <script src="/static/i18n-turkic3.js"></script>
+  <script src="/static/i18n-turkic4.js"></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

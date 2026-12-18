@@ -1,0 +1,24 @@
+# Pile Portainer de Grabpool (méthode « Repository » ou « Web editor »).
+#
+# Méthode « Repository » : pointez vers le dépôt GitHub, compose à la racine
+# (docker-compose.yml) ou ce fichier ; Portainer construit l'image depuis les sources.
+#
+# Méthode « Web editor » : publiez d'abord l'image (voir packaging/docker/README.md),
+# puis remplacez l'image ci-dessous par celle de votre registre.
+services:
+  grabpool:
+    image: ghcr.io/davidharputoglu/grabpool:0.1
+    build:
+      context: ../..
+      dockerfile: packaging/docker/Dockerfile
+    container_name: grabpool
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - grabpool-data:/data
+    environment:
+      - GRABPOOL_DATA_DIR=/data
+
+volumes:
+  grabpool-data:
